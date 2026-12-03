@@ -1,0 +1,11 @@
+
+{
+    "name": "Ventas PRO - Sistema de Ventas",
+    "short_name": "Ventas PRO",
+    "description": "Sistema profesional para registrar y administrar ventas",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#f3f6f5",
+    "theme_color": "#173d35"
+}

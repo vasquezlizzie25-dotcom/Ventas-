@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#173d35">
+
+    <title>Ventas PRO</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">V</div>
+            <div>
+                <h1>VENTAS PRO</h1>
+                <p>Panel de administración</p>
+            </div>
+        </div>
+
+        <span class="status">● Sistema activo</span>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <div>
+                <h2>Panel de ventas</h2>
+                <p>Administra y registra tus ventas fácilmente.</p>
+            </div>
+            <div id="fechaActual" class="date"></div>
+        </section>
+
+        <section class="summary">
+
+            <article class="summary-card green">
+                <div class="card-icon">L.</div>
+                <p>Total vendido</p>
+                <h2 id="totalVendido">L. 0.00</h2>
+            </article>
+
+            <article class="summary-card blue">
+                <div class="card-icon">#</div>
+                <p>Ventas realizadas</p>
+                <h2 id="cantidadVentas">0</h2>
+            </article>
+
+            <article class="summary-card purple">
+                <div class="card-icon">▤</div>
+                <p>Unidades vendidas</p>
+                <h2 id="unidadesVendidas">0</h2>
+            </article>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Registrar nueva venta</h2>
+                    <p>Introduce los datos del producto vendido.</p>
+                </div>
+            </div>
+
+            <form id="formVenta">
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label for="producto">Nombre del producto</label>
+                        <input
+                            type="text"
+                            id="producto"
+                            placeholder="Ej. Churro"
+                            required
+                            maxlength="60"
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="precio">Precio por unidad (L.)</label>
+                        <input
+                            type="number"
+                            id="precio"
+                            placeholder="Ej. 20.00"
+                            min="0.01"
+                            max="999999999"
+                            step="0.01"
+                            required
+                        >
+                    </div>
+
+                    <div class="field">
+                        <label for="cantidad">Cantidad vendida</label>
+                        <input
+                            type="number"
+                            id="cantidad"
+                            value="1"
+                            min="1"
+                            max="100000"
+                            step="1"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <div class="form-footer">
+                    <p>El total se calculará automáticamente.</p>
+                    <button type="submit" class="primary-button">
+                        + Registrar venta
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="section-heading history-heading">
+                <div>
+                    <h2>Historial de ventas</h2>
+                    <p>Aquí aparecerán todos tus registros.</p>
+                </div>
+
+                <button id="exportarCSV" class="secondary-button">
+                    Descargar Excel (CSV)
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Precio</th>
+                            <th>Cantidad</th>
+                            <th>Total</th>
+                            <th>Fecha</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listaVentas"></tbody>
+                </table>
+            </div>
+
+            <div id="mensajeVacio" class="empty">
+                <div class="empty-icon">▤</div>
+                <h3>No hay ventas registradas</h3>
+                <p>Cuando registres una venta, aparecerá aquí.</p>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>VENTAS PRO · Sistema de registro de ventas</p>
+        </footer>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
